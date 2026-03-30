@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{layout :: layout(~{::section})}">
+<head><title>Register</title></head>
+<body>
+<section>
+    <div class="row justify-content-center mt-4">
+        <div class="col-md-5">
+            <div class="card shadow-lg border-0 rounded-4">
+                <div class="card-body p-5">
+                    <h3 class="text-center fw-bold mb-4 text-success">Create an Account</h3>
+                    
+                    <div th:if="${error}" class="alert alert-danger rounded-3 text-center" th:text="${error}"></div>
+                    
+                    <form th:action="@{/register}" th:object="${user}" method="post">
+                        <div class="form-floating mb-3">
+                            <input type="text" class="form-control rounded-3" id="username" th:field="*{username}" placeholder="Username" required>
+                            <label for="username">Username</label>
+                        </div>
+                        
+                        <div class="form-floating mb-3">
+                            <input type="email" class="form-control rounded-3" id="email" th:field="*{email}" placeholder="name@example.com" required>
+                            <label for="email">Email address</label>
+                        </div>
+
+                        <div class="form-floating mb-4">
+                            <input type="password" class="form-control rounded-3" id="password" th:field="*{password}" placeholder="Password" required>
+                            <label for="password">Password</label>
+                        </div>
+                        
+                        <div class="d-grid mb-4">
+                            <button type="submit" class="btn btn-success btn-lg rounded-pill fw-bold">Sign Up Free</button>
+                        </div>
+                        
+                        <div class="text-center">
+                            <span class="text-muted">Already registered?</span> 
+                            <a th:href="@{/login}" class="text-success fw-bold text-decoration-none ms-1">Login here</a>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+</body>
+</html>

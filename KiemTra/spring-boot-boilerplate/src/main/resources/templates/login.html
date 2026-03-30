@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{layout :: layout(~{::section})}">
+<head><title>Login</title></head>
+<body>
+<section>
+    <div class="row justify-content-center mt-5">
+        <div class="col-md-5">
+            <div class="card shadow-lg border-0 rounded-4">
+                <div class="card-body p-5">
+                    <h3 class="text-center fw-bold mb-4 text-primary">Welcome Back!</h3>
+                    
+                    <div th:if="${param.error}" class="alert alert-danger rounded-3 text-center">Invalid username or password!</div>
+                    <div th:if="${param.logout}" class="alert alert-success rounded-3 text-center">You have been successfully logged out!</div>
+                    <div th:if="${param.registered}" class="alert alert-success rounded-3 text-center">Registration successful! Please login here.</div>
+
+                    <form th:action="@{/login}" method="post">
+                        <div class="form-floating mb-3">
+                            <input type="text" class="form-control rounded-3" id="username" name="username" placeholder="Username" required autofocus>
+                            <label for="username">Username</label>
+                        </div>
+                        <div class="form-floating mb-4">
+                            <input type="password" class="form-control rounded-3" id="password" name="password" placeholder="Password" required>
+                            <label for="password">Password</label>
+                        </div>
+                        <div class="d-grid mb-3">
+                            <button type="submit" class="btn btn-primary btn-lg rounded-pill fw-bold">Sign In</button>
+                        </div>
+                        
+                        <!-- Divider -->
+                        <div class="d-flex align-items-center my-4">
+                            <hr class="flex-grow-1 opacity-25">
+                            <span class="px-3 text-muted small">OR CONNECT WITH</span>
+                            <hr class="flex-grow-1 opacity-25">
+                        </div>
+                        
+                        <!-- OAuth2 Google -->
+                        <div class="d-grid mb-4">
+                            <a th:href="@{/oauth2/authorization/google}" class="btn btn-outline-danger btn-lg rounded-pill d-flex align-items-center justify-content-center">
+                                <span class="fw-bold">Sign in with Google</span>
+                            </a>
+                        </div>
+                        
+                        <div class="text-center">
+                            <span class="text-muted">Don't have an account?</span> 
+                            <a th:href="@{/register}" class="text-primary fw-bold text-decoration-none ms-1">Register now</a>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+</body>
+</html>

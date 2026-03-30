@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{layout :: layout(~{::section})}">
+<head><title>Admin - Category Form</title></head>
+<body>
+<section>
+    <div class="row justify-content-center mt-3">
+        <div class="col-md-8 col-lg-6">
+            <div class="card shadow-lg border-0 rounded-4">
+                <div class="card-header bg-success text-white text-center py-3 border-0 rounded-top-4">
+                    <h4 class="mb-0 fw-bold">Create New Category</h4>
+                </div>
+                <div class="card-body p-4 bg-white text-dark rounded-bottom-4">
+                    <form th:action="@{/admin/items/categories/create}" th:object="${category}" method="post">
+                        
+                        <div class="mb-4">
+                            <label for="name" class="form-label fw-semibold">Category Name <span class="text-danger">*</span></label>
+                            <div class="input-group">
+                                <span class="input-group-text"><i class="fa-solid fa-list"></i></span>
+                                <input type="text" class="form-control p-2 text-dark" style="background-color: #f8fafc;" id="name" th:field="*{name}" required placeholder="Enter category name...">
+                            </div>
+                        </div>
+                        
+                        <div class="d-grid gap-2 d-md-flex justify-content-md-end">
+                            <a th:href="@{/home}" class="btn btn-light px-4 rounded-pill border text-dark">Cancel</a>
+                            <button type="submit" class="btn btn-success px-4 rounded-pill fw-bold">Save Category</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+</body>
+</html>
